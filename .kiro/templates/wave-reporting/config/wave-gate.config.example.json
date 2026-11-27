@@ -1,0 +1,47 @@
+{
+  "$comment": "Copy to the workspace root as wave-gate.config.json and adapt the commands to the project's stack. Paths are relative to projectRoot (this file's folder by default). Tokens: {resultFile} {rawDir} {wave} {root}.",
+  "projectRoot": ".",
+  "featuresFile": "aidlc-docs/construction/plans/wave-features.json",
+  "outputDir": "aidlc-docs/construction/build-and-test/wave-reports",
+  "rawDir": ".wave-gate",
+  "manualTests": "aidlc-docs/construction/build-and-test/manual-test-cases/wave-{wave}-manual-tests.md",
+  "manualTestsStatus": "Awaiting human execution",
+  "requirementIdPattern": "\\b(?:FR|NFR|US|BR)-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*",
+  "environment": {
+    "Python": "python --version",
+    "npm": "npm --version"
+  },
+  "apps": [
+    { "name": "backend", "cwd": "backend", "command": "python -m uvicorn app.main:app --port 8000", "healthUrl": "http://localhost:8000/health", "timeoutSeconds": 60 },
+    { "name": "frontend", "cwd": "frontend", "command": "npm run dev", "healthUrl": "http://localhost:3000", "timeoutSeconds": 120 }
+  ],
+  "suites": [
+    {
+      "name": "backend",
+      "kind": "junit",
+      "cwd": "backend",
+      "command": "python -m pytest -q --hypothesis-seed=0 -o junit_family=xunit1 --junitxml=\"{resultFile}\"",
+      "testType": "unit",
+      "category": "Functionality",
+      "typeRules": [
+        { "match": "pbt", "type": "property-based" },
+        { "match": "endpoints", "type": "api" }
+      ]
+    },
+    {
+      "name": "e2e",
+      "kind": "playwright",
+      "cwd": "e2e",
+      "command": "npx playwright test --reporter=json",
+      "testType": "ui",
+      "category": "UI"
+    }
+  ],
+  "walkthrough": {
+    "name": "walkthrough",
+    "kind": "playwright",
+    "cwd": "e2e",
+    "command": "npx playwright test --config walkthrough.config.ts --reporter=json wave-{wave}",
+    "testType": "walkthrough"
+  }
+}

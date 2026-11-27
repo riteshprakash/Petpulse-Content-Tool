@@ -1,0 +1,28 @@
+{
+  "$comment": "Wave feature map. Created at Units Generation and kept in sync with the wave plan. Every feature delivered in a wave must appear here; wave-gate requires a walkthrough test for each one (annotation feature=<id>). Set uiless=true for waves with no user interface.",
+  "personas": [
+    { "id": "P1", "name": "Primary user" },
+    { "id": "P2", "name": "Reviewer" },
+    { "id": "P3", "name": "Administrator" }
+  ],
+  "waves": [
+    {
+      "wave": 0,
+      "title": "Platform foundation",
+      "units": ["U0"],
+      "uiless": true,
+      "features": [
+        { "id": "W0-F1", "title": "Health check endpoint", "requirements": ["NFR-1"], "why": "Operators can confirm the service and its dependencies are up." }
+      ]
+    },
+    {
+      "wave": 1,
+      "title": "Core user flow",
+      "units": ["U1"],
+      "features": [
+        { "id": "W1-F1", "title": "Sign up and sign in", "requirements": ["FR-1", "FR-2"], "why": "Users can create an account and return to it." },
+        { "id": "W1-F2", "title": "Reviewer cannot edit", "requirements": ["FR-3"], "why": "Reviewers are limited to comments and approvals." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Secrets
+.env
+
+# Wave gate scratch output
+.wave-gate/
+
+# Playwright test output
+test-results*/
