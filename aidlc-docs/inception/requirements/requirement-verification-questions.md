@@ -44,7 +44,7 @@ D) All of Stage 1 (Phases 1 to 3, including Hindi, A/B variants and the health-r
 
 E) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 2
 `robots.txt` handling is contradictory. FR-2.3 says web and blog crawling "shall respect robots.txt", but Appendix A.4 says the team "decides per platform whether to follow it" for Tier 3 scrapers. Which rule applies?
@@ -55,7 +55,7 @@ B) Always respect it for blog/RSS crawling (FR-2.3); for X/Instagram/Facebook Ti
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 3
 None of the platform APIs (Reddit, YouTube, X, Meta, Google Trends) or an LLM API are reachable from this sandbox, and no credentials exist yet (Phase 0 applications are still pending). What counts as "done" for each connector in this build?
@@ -68,7 +68,7 @@ C) Build only Reddit, YouTube and RSS/blogs for real now; leave X, Instagram and
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 4
 Who provides the knowledge-base content that safety and localisation depend on: the trusted vet-reference library, the toxic-items/myths list (FR-8.4, FR-8.6, FR-8.10), the India Localisation Guide and festival calendar (FR-12.2, FR-12.8), and the seed source lists (FR-2.4)?
@@ -79,7 +79,7 @@ B) Your team supplies all of this content; I build only the loaders, editors and
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 5
 How should the system alert the team about run failures, connector fallbacks and blocks (FR-2.23, FR-7.5, Appendix A.4 "alert the team")? This applies even if full notifications (FR-9.8) are out of scope.
@@ -94,7 +94,7 @@ D) In-app plus email and Slack
 
 E) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 6
 What character limit should X posts be validated against (FR-5.11)?
@@ -105,7 +105,7 @@ B) Our X account has Premium, so allow longer posts (please give the limit after
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 7
 The originality check (Section 9.2, step 4c) sends a draft to Needs Review when its similarity to the source text is "above a threshold", but no value is given. Which default should I use (it will be configurable)?
@@ -116,7 +116,7 @@ B) A looser threshold of 0.50, to reduce false Needs Review flags
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -133,7 +133,7 @@ C) OpenAI API for both the LLM and embeddings
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 9
 Which sign-in provider should be used? The PRD says "e.g., company Google Workspace SSO".
@@ -146,7 +146,7 @@ C) Another OIDC provider (Okta, Auth0, Cognito); please name it
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: D (Other) - No sign in required now
 
 ## Question 10
 Do you have a preferred tech stack? The PRD only fixes a relational database with a vector extension (e.g., PostgreSQL).
@@ -159,7 +159,7 @@ C) Python full stack: Django + Django templates/HTMX, Celery, PostgreSQL + pgvec
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 11
 Where will PetPulse run?
@@ -172,7 +172,7 @@ C) Local / Docker Compose only for now; decide hosting later
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -187,7 +187,7 @@ B) No — skip all SECURITY rules (suitable for PoCs, prototypes, and experiment
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question: Resiliency Extensions
 Should the resiliency baseline be applied to this project?
@@ -204,7 +204,7 @@ B) No — skip the resiliency baseline (suitable for PoCs, prototypes, and exper
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question: Property-Based Testing Extension
 Should property-based testing (PBT) rules be enforced for this project?
@@ -217,4 +217,4 @@ C) No — skip all PBT rules (suitable for simple CRUD applications, UI-only pro
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B

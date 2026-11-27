@@ -26,9 +26,9 @@
 - **Structure patterns**: See code-generation.md Critical Rules
 
 ## Extension Configuration
-- Security Baseline: Pending (asked in requirement-verification-questions.md)
-- Resiliency Baseline: Pending (asked in requirement-verification-questions.md)
-- Property-Based Testing: Pending (asked in requirement-verification-questions.md)
+- Security Baseline: Off (user answer B, 2026-11-27)
+- Resiliency Baseline: Off (user answer B, 2026-11-27)
+- Property-Based Testing: Partial (user answer B, 2026-11-27; blocking rules PBT-02, PBT-03, PBT-07, PBT-08, PBT-09; others advisory)
 
 ## Environment Check
 ### Surface: Web - interactive
@@ -40,11 +40,19 @@
 - **External services**: api.anthropic.com: unreachable; reddit.com: unreachable; googleapis.com (YouTube, Trends): unreachable; X / Meta APIs: not checked (assumed unreachable); credentials present: AWS region/SDK env vars only, no LLM or social-platform credentials
 - **Constraints**: Real connector and LLM calls cannot run in this sandbox until access is granted or the internet-access level is raised. Dependency clearance is required before Wave 0.
 
+### Surface: Web - interactive (re-check after user reported internet access enabled)
+- **Checked at**: 2026-11-27T13:46:18Z
+- **Network**: still restricted in this session
+- **Reachable**: PyPI 200, npm 200, Docker Hub 200, trends.google.com 301, Bedrock and SES endpoints in us-east-1 (404 on bare URL = reachable)
+- **Unreachable**: api.anthropic.com, www.reddit.com, oauth.reddit.com, www.googleapis.com (YouTube Data API), api.x.com, graph.facebook.com, www.instagram.com, playwright.azureedge.net (browser downloads)
+- **Credentials**: AWS region set (us-east-1) but no AWS credentials (sts get-caller-identity: NoCredentials)
+- **Note**: Kiro Web applies internet-access changes to new sessions; a new session is likely needed before live connector or Bedrock calls can run.
+
 ## Stage Progress
 ### INCEPTION PHASE
 - [x] Workspace Detection (2026-11-27)
 - [ ] Reverse Engineering - SKIP (greenfield)
-- [ ] Requirements Analysis - IN PROGRESS (questions issued)
+- [ ] Requirements Analysis - IN PROGRESS (answers received; clarification questions issued)
 - [ ] User Stories
 - [ ] Workflow Planning
 - [ ] Application Design
